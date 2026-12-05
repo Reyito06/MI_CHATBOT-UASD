@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot UASD</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eef2f7;
+    margin: 0;
+}
+
+header {
+    background: #003b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+main {
+    max-width: 600px;
+    background: white;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#chat {
+    height: 300px;
+    overflow-y: auto;
+    background: #f4f6f9;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 12px;
+    width: 70%;
+}
+
+button {
+    padding: 12px;
+    background: #003b70;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+p {
+    padding: 8px;
+    background: #e5edf8;
+    border-radius: 5px;
+}
+
+.sugerencias button {
+    margin: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Chatbot Inteligente UASD</h1>
+<p>Consulta el Estatuto Orgánico de la Universidad</p>
+</header>
+
+<main>
+
+<h2>Asistente Virtual</h2>
+
+<div id="chat">
+<p>Bot: ¡Hola! ¿Qué deseas saber sobre la UASD?</p>
+</div>
+
+<input id="pregunta" placeholder="Escribe tu pregunta">
+<button onclick="enviar()">Enviar</button>
+
+<h3>Preguntas sugeridas</h3>
+
+<div class="sugerencias">
+<button onclick="consultar('¿Qué es la UASD?')">¿Qué es la UASD?</button>
+<button onclick="consultar('¿Cuál es su misión?')">Misión</button>
+<button onclick="consultar('¿Qué es la autonomía?')">Autonomía</button>
+<button onclick="consultar('¿Quién es el Rector?')">Rector</button>
+<button onclick="consultar('¿Cuáles son los derechos de los estudiantes?')">Derechos estudiantiles</button>
+</div>
+
+<p>
+<a href="https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf" target="_blank">
+Consultar Estatuto Orgánico oficial
+</a>
+</p>
+
+</main>
+
+<script>
+function consultar(texto) {
+    document.getElementById("pregunta").value = texto;
+    enviar();
+}
+
+function enviar() {
+    let campo = document.getElementById("pregunta");
+    let pregunta = campo.value.trim().toLowerCase();
+
+    if (pregunta === "") return;
+
+    let respuesta = "No tengo información suficiente. Consulta el Estatuto Orgánico oficial de la UASD.";
+
+    if (pregunta.includes("qué es la uasd")) {
+        respuesta = "La UASD es la Universidad Autónoma de Santo Domingo, institución de educación superior de la República Dominicana.";
+    } else if (pregunta.includes("misión")) {
+        respuesta = "La misión de la UASD está establecida en su Estatuto Orgánico. Consulta el documento oficial para conocer su contenido exacto.";
+    } else if (pregunta.includes("autonomía")) {
+        respuesta = "La autonomía universitaria permite a la Universidad ejercer su autogobierno dentro del marco legal.";
+    } else if (pregunta.includes("rector")) {
+        respuesta = "El Rector es una autoridad principal de la Universidad y sus funciones están establecidas en el Estatuto.";
+    } else if (pregunta.includes("derechos")) {
+        respuesta = "Los derechos de los estudiantes se encuentran contemplados en el Estatuto Orgánico de la UASD.";
+    }
+
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += "<p><b>Tú:</b> " + pregunta + "</p>";
+    chat.innerHTML += "<p><b>Bot:</b> " + respuesta + "</p>";
+
+    campo.value = "";
+}
+</script>
+
+</body>
+</html>
+
